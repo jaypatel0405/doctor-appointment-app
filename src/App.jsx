@@ -11,6 +11,7 @@ import HomePage from "./home/HomePage";
 import PatientDashboard from "./PatientDashboard";
 import ToastHost from "./ToastHost";
 import DatePicker from "./ui/DatePicker";
+import TimeInput from "./ui/TimeInput";
 
 import {
   apiRequest,
@@ -777,6 +778,23 @@ function Screens() {
                     ))}
                   </div>
                 ) : appointmentDate ? (
+                  <>
+                  <label className="slot-type" htmlFor="appointment-time">
+                    <span className="sr-only">Type a time</span>
+                    <TimeInput
+                      id="appointment-time"
+                      value={appointmentTime}
+                      slots={TIME_SLOTS}
+                      booked={bookedSlots}
+                      onChange={(value) => {
+                        setAppointmentTime(value);
+                        setBookingError("");
+                      }}
+                    />
+                    <span className="field-hint">
+                      Type a time, or pick one of the free times below.
+                    </span>
+                  </label>
                   <div className="slot-grid slot-grid--in" key={appointmentDate}>
                     {TIME_SLOTS.map((value) => {
                       const unavailable = bookedSlots.includes(value);
@@ -808,8 +826,11 @@ function Screens() {
                       );
                     })}
                   </div>
+                  </>
                 ) : (
-                  <span className="field-hint">Pick a date to see the times.</span>
+                  <span className="field-hint">
+                    Type or pick a date to see the times.
+                  </span>
                 )}
               </fieldset>
 

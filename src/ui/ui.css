@@ -38,6 +38,13 @@ svg.lucide { flex: none; stroke-width: 1.75; }
 .ui-date__icon { color: var(--muted); }
 .ui-date__value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
+/* typed date and time: a text field with a leading icon (and the calendar button for dates) */
+.ui-date__input { font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.ui-date .ui-affix__btn[data-state="open"] { color: var(--ink); background: var(--ui-hover); }
+.ui-time { display: grid; gap: var(--s-1); }
+.slot-type { display: grid; gap: var(--s-1); margin-bottom: var(--s-3); }
+.slot-field .slot-type .field-hint { padding: 0; border: 0; }
+
 /* ---------------------------------------------------------------- the popover */
 .ui-pop {
   z-index: 60; background: var(--ui-pop-bg); color: var(--ink);
