@@ -107,6 +107,44 @@
 .bk-win__bar b { font-weight: 500; color: var(--ink); }
 .bk-sp { flex: 1; }
 
+/* ---------------------------------------------------------------- booking card (beside the questions) */
+.bk-card {
+  position: relative; width: min(100%, 380px); margin-top: var(--s-6); padding: 20px;
+  border-radius: 20px; background: #fffaf0; color: var(--ink);
+  font: 400 14px/1.4 var(--font-text); text-align: left;
+  box-shadow: 0 0 0 1px rgb(56 38 26 / .07), 0 30px 60px -28px rgb(56 38 26 / .45);
+}
+.bk-card .bk-slots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1023px) { #faq .bk-card { margin-bottom: var(--s-5); } }
+/* a phone: the questions and the card are taller than one screen, so the section grows with them */
+@media (max-width: 639px) { main > #faq.section { height: auto; } #faq .bk-card { margin-top: var(--s-3); } }
+
+.bk-steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; }
+.bk-steps > * { min-width: 0; }
+.bk-doc { display: flex; align-items: center; gap: 12px; }
+.bk-doc b { display: block; font-size: 16px; font-weight: 500; }
+.bk-doc span:not(.ui-avatar) { font-size: 13px; color: #6d6058; text-transform: capitalize; }
+.bk-slots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.bk-slots > span {
+  position: relative; display: grid; place-items: center; height: 34px; border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgb(56 38 26 / 0.12); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+/* the picked slot: its own layer, so the loop can take the pick away and press it again. It takes
+   the page's primary look (the action fill on a pill), so the mock adds no third button style. */
+.bk-pick {
+  position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit; font-style: normal;
+  background: var(--action); color: var(--action-ink); font-weight: 500;
+}
+.bk-steps .bk-pick[data-step] { transition: opacity 240ms var(--m-ease, ease), transform 240ms var(--m-ease, ease); }
+.bk-steps .bk-pick[data-step].is-off { transform: scale(.92); }
+.bk-status { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.bk-status li {
+  display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 12px 0 6px; border-radius: 10px;
+  background: rgb(56 38 26 / 0.035); font-size: 13px;
+}
+.bk-status__t { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bk-status time { color: #6d6058; font-variant-numeric: tabular-nums; }
+
 /* ---------------------------------------------------------------- app frame (sections-library.md)
    One window: a toolbar across the top (search, field chips), the list beside the open doctor. Nothing
    scrolls inside it: the window is at least as tall as what it holds and takes the rest of the screen
@@ -420,7 +458,7 @@ main [data-moment="pinned-chapters"][data-moment].is-live > .mo-pc__grid { align
   .sr-hold { opacity: 1; transform: none; }
   .sr-in { animation: none; }
   .fd-open.is-swap > *, .fd-open.is-swap .fd-open__av, .fd-rows.is-swap > li, .fd-more.is-swap > * { animation: none; }
-  .fd-row, .fd-row::before, .fd-row .ui-avatar, .fd-chip, .fd-search, .fd-clear, .fd-all, .dash-win__rows li { transition: none; }
+  .fd-row, .fd-row::before, .fd-row .ui-avatar, .fd-chip, .fd-search, .fd-clear, .fd-all, .bk-steps .bk-pick[data-step], .dash-win__rows li { transition: none; }
   .fd-row:hover, .fd-row:active, .fd-chip:active, .fd-clear:active, .fd-all:active { transform: none; }
   .fd-row:hover .ui-avatar { transform: none; }
 }

@@ -95,6 +95,64 @@ function HeroArch() {
   );
 }
 
+// ------------------------------------------------------------------ booking card
+// The page's one timed loop (layout.js [data-ly-steps]), beside the questions: the finished picture
+// first, then a slot is picked, the request goes out as pending and the clinic confirms it.
+
+function BookingCard({ doctors }) {
+  const open = doctors.find((d) => /cardio/i.test(d.specialty)) || doctors[0];
+  const time = TIME_SLOTS[1] || TIME_SLOTS[0];
+
+  if (!open) return null;
+
+  return (
+    <div
+      className="ui bk-card"
+      data-ui-pause-host
+      role="img"
+      aria-label={`MediBook+ booking ${open.name} for ${time}`}
+    >
+      <div className="bk-steps" data-ly-steps="800" data-ly-hold="1500" aria-hidden="true">
+        <div className="bk-doc">
+          <span className="ui-avatar ui-avatar--md" data-tone="3">
+            {initials(open.name)}
+          </span>
+          <div>
+            <b>{open.name}</b>
+            <span>
+              {open.specialty} · {rupees(open.fee)}
+            </span>
+          </div>
+        </div>
+
+        <div className="bk-slots">
+          {TIME_SLOTS.slice(0, 3).map((slot) => (
+            <span key={slot}>
+              {slot}
+              {slot === time && (
+                <i className="bk-pick" data-step>
+                  {slot}
+                </i>
+              )}
+            </span>
+          ))}
+        </div>
+
+        <ul className="bk-status">
+          <li data-step>
+            <span className="st-chip is-wait">Pending</span>
+            <span className="bk-status__t">Request sent</span>
+          </li>
+          <li data-step>
+            <span className="st-chip is-ok">Confirmed</span>
+            <span className="bk-status__t">See you at {time}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 // ------------------------------------------------------------------ the live finder (app frame)
 // One app window: the search and the field chips across its top, every doctor in the list (no inner
 // scrolling; past LIMIT a "Show all" row), the open doctor beside it. On a phone the open doctor's
@@ -709,6 +767,7 @@ export default function HomePage({
                   Create an account
                   {ARROW}
                 </button>
+                <BookingCard doctors={doctors} />
               </div>
 
               <div className="faq span-6 start-7">
