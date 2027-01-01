@@ -80,12 +80,12 @@ function HeroArch() {
         <div className="arch__glass">
           <img
             className="arch__view"
-            src="/img/arch-fjord-1200.webp"
-            srcSet="/img/arch-fjord-700.webp 700w, /img/arch-fjord-1200.webp 1200w"
+            src="/img/arch-lake-1200.webp"
+            srcSet="/img/arch-lake-700.webp 700w, /img/arch-lake-1200.webp 1200w"
             sizes="(max-width: 1023px) 90vw, 560px"
             width="1200"
             height="1304"
-            alt="A calm fjord below mountains in golden light, seen from a green valley"
+            alt="A calm lake between mountains at sunset, with autumn leaves in front"
             fetchPriority="high"
           />
         </div>
@@ -880,6 +880,7 @@ export default function HomePage({
             </div>
             <div className="footer__legal">
               <span>© {new Date().getFullYear()} MediBook+</span>
+              <a href="/credits.html">Credits</a>
             </div>
           </div>
         </div>
