@@ -1,7 +1,6 @@
 /*
   Look: sage, walnut and amber on warm cream. Newsreader headings, Host Grotesk text.
-  Screens: hero 1 (the words on a sunlit plaster wall beside an arched window, a booking card over
-  it), doctors 1 (the live app frame), how 2 (the pinned-chapters moment), dashboard 1 on sage,
+  Screens: hero 1 (the words on a sunlit plaster wall beside an arched window), doctors 1 (the live app frame), how 2 (the pinned-chapters moment), dashboard 1 on sage,
   faq 1, footer.closing 1 on walnut.
 */
 import { memo, useMemo, useRef, useState } from "react";
@@ -72,14 +71,9 @@ function Branch({ className }) {
   );
 }
 
-// The arched window with a booking card over its sill. The card is the hero's one timed loop
-// (layout.js [data-ly-steps]): the finished picture first, then a slot is picked, the request goes
-// out as pending and the clinic confirms it.
+// The arched window: the view behind a walnut frame, a sprig hanging beside it.
 
-function HeroArch({ doctors }) {
-  const open = doctors.find((d) => /cardio/i.test(d.specialty)) || doctors[0];
-  const time = TIME_SLOTS[1] || TIME_SLOTS[0];
-
+function HeroArch() {
   return (
     <div className="arch">
       <div className="arch__reveal">
@@ -97,53 +91,6 @@ function HeroArch({ doctors }) {
         </div>
       </div>
       <Branch className="branch arch__branch" />
-
-      {open && (
-        <div
-          className="ui arch__card"
-          data-ui-pause-host
-          role="img"
-          aria-label={`MediBook+ booking ${open.name} for ${time}`}
-        >
-          <div className="bk-steps" data-ly-steps="800" data-ly-hold="1500" aria-hidden="true">
-            <div className="bk-doc">
-              <span className="ui-avatar ui-avatar--md" data-tone="3">
-                {initials(open.name)}
-              </span>
-              <div>
-                <b>{open.name}</b>
-                <span>
-                  {open.specialty} · {rupees(open.fee)}
-                </span>
-              </div>
-            </div>
-
-            <div className="bk-slots">
-              {TIME_SLOTS.slice(0, 3).map((slot) => (
-                <span key={slot}>
-                  {slot}
-                  {slot === time && (
-                    <i className="bk-pick" data-step>
-                      {slot}
-                    </i>
-                  )}
-                </span>
-              ))}
-            </div>
-
-            <ul className="bk-status">
-              <li data-step>
-                <span className="st-chip is-wait">Pending</span>
-                <span className="bk-status__t">Request sent</span>
-              </li>
-              <li data-step>
-                <span className="st-chip is-ok">Confirmed</span>
-                <span className="bk-status__t">See you at {time}</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
@@ -672,7 +619,7 @@ export default function HomePage({
                 )}
               </div>
 
-              <HeroArch doctors={doctors} />
+              <HeroArch />
             </div>
           </div>
         </section>

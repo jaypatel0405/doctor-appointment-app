@@ -43,18 +43,9 @@
 .arch__branch .branch__stem { stroke: #6b5236; stroke-width: 4; }
 .hero__shade { top: -60px; left: 27%; width: 460px; color: #8a6640; opacity: .17; transform: rotate(28deg); filter: blur(9px); }
 
-.arch__card {
-  position: absolute; left: 0; bottom: 64px; width: 320px; padding: 18px;
-  border-radius: 20px; background: #fffaf0; color: var(--ink);
-  font: 400 14px/1.4 var(--font-text); text-align: left;
-  box-shadow: 0 0 0 1px rgb(56 38 26 / .06), 0 30px 60px -24px rgb(56 38 26 / .55);
-}
-.arch__card .bk-slots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-
 @media (min-width: 1024px) and (max-height: 820px) {
   .hero-arch__copy { gap: var(--s-4); }
   .hero-arch__copy h1 { font-size: clamp(44px, 5.4vw, 72px); }
-  .arch__card { bottom: 32px; }
 }
 @media (max-width: 1023px) {
   .hero-arch__grid { display: flex; flex-direction: column; gap: var(--s-6); }
@@ -63,7 +54,6 @@
   .hero-arch__facts { display: none; }
   .arch { flex: 1 1 0; min-height: 200px; }
   .arch__reveal { left: 0; margin-inline: auto; width: min(100%, 560px); }
-  .arch__card { left: 50%; bottom: 40px; transform: translateX(-50%); }
   .arch__branch { display: none; }
   .hero__shade { left: 50%; }
 }
@@ -72,7 +62,6 @@
   .hero-arch__grid { gap: 28px; }
   .hero-arch__lead { font-size: 16px; }
   .arch__reveal { padding: 12px 0 0 16px; box-shadow: 0 0 0 8px #f0e3ca; }
-  .arch__card { width: calc(100% - 40px); max-width: 320px; bottom: 20px; padding: 14px; }
 }
 
 /* the patient dashboard section stands on sage, its words in the ink */
@@ -117,33 +106,6 @@
 }
 .bk-win__bar b { font-weight: 500; color: var(--ink); }
 .bk-sp { flex: 1; }
-
-/* ---------------------------------------------------------------- hero card: the booking story */
-.bk-steps { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; }
-.bk-steps > * { min-width: 0; }
-.bk-doc { display: flex; align-items: center; gap: 12px; }
-.bk-doc b { display: block; font-size: 16px; font-weight: 500; }
-.bk-doc span:not(.ui-avatar) { font-size: 13px; color: #6d6058; text-transform: capitalize; }
-.bk-slots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
-.bk-slots > span {
-  position: relative; display: grid; place-items: center; height: 34px; border-radius: 999px;
-  box-shadow: inset 0 0 0 1px rgb(56 38 26 / 0.12); font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap;
-}
-/* the picked slot: its own layer, so the loop can take the pick away and press it again. It takes
-   the page's primary look (the action fill on a pill), so the mock adds no third button style. */
-.bk-pick {
-  position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit; font-style: normal;
-  background: var(--action); color: var(--action-ink); font-weight: 500;
-}
-.bk-steps .bk-pick[data-step] { transition: opacity 240ms var(--m-ease, ease), transform 240ms var(--m-ease, ease); }
-.bk-steps .bk-pick[data-step].is-off { transform: scale(.92); }
-.bk-status { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
-.bk-status li {
-  display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 12px 0 6px; border-radius: 10px;
-  background: rgb(56 38 26 / 0.035); font-size: 13px;
-}
-.bk-status__t { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bk-status time { color: #6d6058; font-variant-numeric: tabular-nums; }
 
 /* ---------------------------------------------------------------- app frame (sections-library.md)
    One window: a toolbar across the top (search, field chips), the list beside the open doctor. Nothing
@@ -458,7 +420,7 @@ main [data-moment="pinned-chapters"][data-moment].is-live > .mo-pc__grid { align
   .sr-hold { opacity: 1; transform: none; }
   .sr-in { animation: none; }
   .fd-open.is-swap > *, .fd-open.is-swap .fd-open__av, .fd-rows.is-swap > li, .fd-more.is-swap > * { animation: none; }
-  .fd-row, .fd-row::before, .fd-row .ui-avatar, .fd-chip, .fd-search, .fd-clear, .fd-all, .bk-steps .bk-pick[data-step], .dash-win__rows li { transition: none; }
+  .fd-row, .fd-row::before, .fd-row .ui-avatar, .fd-chip, .fd-search, .fd-clear, .fd-all, .dash-win__rows li { transition: none; }
   .fd-row:hover, .fd-row:active, .fd-chip:active, .fd-clear:active, .fd-all:active { transform: none; }
   .fd-row:hover .ui-avatar { transform: none; }
 }
