@@ -1,12 +1,8 @@
 /*
-  type: software (MediBook+ is the patients' booking app)
-  deal: hero centred, nav centre (nav-cards dealt, no photographs: dealt again to nav-centre),
-        close type, footer dark, rhythm surface-pairs, buttons pill (the centred hero's look), mark dots,
-        palette green-mat-chocolate, type Host Grotesk, lit ground sky
-  effect: grain-gradient behind the hero window
-  moment: pinned-chapters in #how
-  screens: hero 1, doctors 1 (the live app frame), how 2 (the moment), dashboard 1 on the surface
-           ground, faq 1, footer.closing 1
+  Look: sage, walnut and amber on warm cream. Newsreader headings, Host Grotesk text.
+  Screens: hero 1 (the words on a sunlit plaster wall beside an arched window, a booking card over
+  it), doctors 1 (the live app frame), how 2 (the pinned-chapters moment), dashboard 1 on sage,
+  faq 1, footer.closing 1 on walnut.
 */
 import { memo, useMemo, useRef, useState } from "react";
 import { Award, IndianRupee, Search, Star, UserRound, X } from "lucide-react";
@@ -57,115 +53,97 @@ function Logo() {
   );
 }
 
-// ------------------------------------------------------------------ hero window
-// The hero's one timed loop (layout.js [data-ly-steps]): the finished picture first, then a slot is
-// picked, the request goes out as pending and the clinic confirms it; it holds and plays again.
+// ------------------------------------------------------------------ hero
+// The shadow a plant throws on the wall: drawn leaves, blurred. Decoration only.
 
-function HeroWindow({ doctors }) {
-  const list = doctors.slice(0, 4);
-  const open = list.find((d) => /cardio/i.test(d.specialty)) || list[0];
+const LEAVES = Array.from({ length: 11 }, (_, i) => i);
+
+function Branch({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 300 620" aria-hidden="true">
+      <path className="branch__stem" d="M150 0C176 180 128 380 156 610" />
+      {LEAVES.map((i) => (
+        <g key={i} transform={`translate(${150 + Math.sin(i * 0.9) * 10} ${36 + i * 52})`}>
+          <path d="M0 0C34-34 84-38 122-20 92 16 42 22 0 0Z" transform={`rotate(${16 + (i % 3) * 7})`} />
+          <path d="M0 0C-34-34-84-38-122-20-92 16-42 22 0 0Z" transform={`translate(0 24) rotate(${-14 - (i % 4) * 6})`} />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+// The arched window with a booking card over its sill. The card is the hero's one timed loop
+// (layout.js [data-ly-steps]): the finished picture first, then a slot is picked, the request goes
+// out as pending and the clinic confirms it.
+
+function HeroArch({ doctors }) {
+  const open = doctors.find((d) => /cardio/i.test(d.specialty)) || doctors[0];
   const time = TIME_SLOTS[1] || TIME_SLOTS[0];
 
   return (
-    <div
-      className="hero__window"
-      data-ui-pause-host
-      data-fx="grain-gradient"
-      data-fx-seed="7"
-      role="img"
-      aria-label={
-        open
-          ? `MediBook+ booking ${open.name} for ${time}`
-          : "MediBook+ booking a doctor's appointment"
-      }
-    >
-      <div className="ly-piece ui ui-booking bk-win" data-visual aria-hidden="true">
-        <div className="bk-win__bar">
-          <span className="ui-dots">
-            <i />
-            <i />
-            <i />
-          </span>
-          <span>
-            <b>Find a doctor</b> · {doctors.length || "All"} specialists
-          </span>
-          <span className="bk-sp" />
-          <span>Patient account</span>
-        </div>
-
-        <div className="bk-win__body">
-          <div className="bk-list">
-            <div className="bk-q">Search doctors or fields</div>
-
-            {list.length
-              ? list.map((d, i) => (
-                  <div
-                    key={d.id}
-                    className={d === open ? "bk-row is-on" : "bk-row"}
-                  >
-                    <span className="ui-avatar" data-tone={toneFor(i)}>
-                      {initials(d.name)}
-                    </span>
-                    <b>{d.name}</b>
-                    <time>{rupees(d.fee)}</time>
-                    <span>{d.specialty}</span>
-                  </div>
-                ))
-              : [0, 1, 2, 3].map((i) => (
-                  <div key={i} className="bk-row bk-row--skel">
-                    <span className="ui-avatar" data-tone={toneFor(i)} />
-                    <b />
-                    <span />
-                  </div>
-                ))}
-          </div>
-
-          <div className="bk-open">
-            {open && (
-              <div className="bk-steps" data-ly-steps="800" data-ly-hold="1500">
-                <div className="bk-doc">
-                  <span className="ui-avatar ui-avatar--md" data-tone="3">
-                    {initials(open.name)}
-                  </span>
-                  <div>
-                    <b>{open.name}</b>
-                    <span>
-                      {open.specialty} · {open.experience} years ·{" "}
-                      {rupees(open.fee)}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="bk-slots">
-                  {TIME_SLOTS.slice(0, 6).map((slot) => (
-                    <span key={slot}>
-                      {slot}
-                      {slot === time && (
-                        <i className="bk-pick" data-step>
-                          {slot}
-                        </i>
-                      )}
-                    </span>
-                  ))}
-                </div>
-
-                <ul className="bk-status">
-                  <li data-step>
-                    <span className="st-chip is-wait">Pending</span>
-                    <span className="bk-status__t">Request sent for {time}</span>
-                    <time>2m</time>
-                  </li>
-                  <li data-step>
-                    <span className="st-chip is-ok">Confirmed</span>
-                    <span className="bk-status__t">Clinic confirmed your visit</span>
-                    <time>now</time>
-                  </li>
-                </ul>
-              </div>
-            )}
-          </div>
+    <div className="arch">
+      <div className="arch__reveal">
+        <div className="arch__glass">
+          <img
+            className="arch__view"
+            src="/img/arch-lake-1200.webp"
+            srcSet="/img/arch-lake-700.webp 700w, /img/arch-lake-1200.webp 1200w"
+            sizes="(max-width: 1023px) 90vw, 560px"
+            width="1200"
+            height="1304"
+            alt="A calm lake between mountains at sunset, with autumn leaves in front"
+            fetchPriority="high"
+          />
         </div>
       </div>
+      <Branch className="branch arch__branch" />
+
+      {open && (
+        <div
+          className="ui arch__card"
+          data-ui-pause-host
+          role="img"
+          aria-label={`MediBook+ booking ${open.name} for ${time}`}
+        >
+          <div className="bk-steps" data-ly-steps="800" data-ly-hold="1500" aria-hidden="true">
+            <div className="bk-doc">
+              <span className="ui-avatar ui-avatar--md" data-tone="3">
+                {initials(open.name)}
+              </span>
+              <div>
+                <b>{open.name}</b>
+                <span>
+                  {open.specialty} · {rupees(open.fee)}
+                </span>
+              </div>
+            </div>
+
+            <div className="bk-slots">
+              {TIME_SLOTS.slice(0, 3).map((slot) => (
+                <span key={slot}>
+                  {slot}
+                  {slot === time && (
+                    <i className="bk-pick" data-step>
+                      {slot}
+                    </i>
+                  )}
+                </span>
+              ))}
+            </div>
+
+            <ul className="bk-status">
+              <li data-step>
+                <span className="st-chip is-wait">Pending</span>
+                <span className="bk-status__t">Request sent</span>
+              </li>
+              <li data-step>
+                <span className="st-chip is-ok">Confirmed</span>
+                <span className="bk-status__t">See you at {time}</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -646,58 +624,55 @@ export default function HomePage({
       </header>
 
       <main id="top" ref={mainRef}>
-        {/* HERO: centred */}
-        <section className="hero hero--centred" aria-labelledby="hero-h">
+        {/* HERO: the wall and the arched window */}
+        <section className="hero hero--arch" aria-labelledby="hero-h">
+          <Branch className="branch hero__shade" />
           <div className="wrap">
-            <div className="hero-text">
-              <div className="hero__c">
-                <a className="pill" href="#doctors">
-                  <span>
-                    {count
-                      ? `${count} specialists in ${fields} fields`
-                      : "Specialists in every field"}
-                  </span>
-                  <span className="muted">
-                    {fromFee ? `Fees from ${fromFee}` : "See fees"}
-                  </span>
-                </a>
-
+            <div className="hero-text hero-arch__grid">
+              <div className="hero-arch__copy">
                 <h1 id="hero-h">
-                  <span className="mark hero-mark" data-mark="dots" aria-hidden="true" /> Book a
-                  doctor’s appointment online
+                  Book a doctor’s visit, <em>calmly.</em>
                 </h1>
 
-                <p className="hero__lead">
+                <p className="hero-arch__lead">
                   Compare specialists by fee and experience, book a free
-                  slot and see the clinic confirm it in your account.
+                  slot online and see the clinic confirm it in your account.
                 </p>
 
                 <div className="btn-row">
                   <a className="btn btn--primary" href="#doctors">
                     {MAIN_ACTION}
                   </a>
-                  {!user && (
-                    <button
-                      type="button"
-                      className="btn btn--secondary"
-                      onClick={onRegister}
-                    >
-                      Create an account
-                    </button>
-                  )}
-                  {user && (
-                    <button
-                      type="button"
-                      className="btn btn--secondary"
-                      onClick={onDashboard}
-                    >
-                      See my appointments
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    className="btn btn--secondary"
+                    onClick={user ? onDashboard : onRegister}
+                  >
+                    {user ? "See my appointments" : "Create an account"}
+                  </button>
                 </div>
+
+                {count > 0 && (
+                  <dl className="hero-arch__facts">
+                    <div>
+                      <dt>Specialists</dt>
+                      <dd>{count}</dd>
+                    </div>
+                    <div>
+                      <dt>Medical fields</dt>
+                      <dd>{fields}</dd>
+                    </div>
+                    {fromFee && (
+                      <div>
+                        <dt>Fees from</dt>
+                        <dd>{fromFee}</dd>
+                      </div>
+                    )}
+                  </dl>
+                )}
               </div>
 
-              <HeroWindow doctors={doctors} />
+              <HeroArch doctors={doctors} />
             </div>
           </div>
         </section>
@@ -740,9 +715,9 @@ export default function HomePage({
           </section>
         )}
 
-        {/* DASHBOARD: split-text-left on the surface ground */}
+        {/* DASHBOARD: split-text-left on sage */}
         <section
-          className="section ground-surface"
+          className="section ground-sage"
           id="dashboard"
           aria-labelledby="dashboard-h"
         >
@@ -899,6 +874,20 @@ export default function HomePage({
             </div>
             <div className="footer__legal">
               <span>© {new Date().getFullYear()} MediBook+</span>
+              <span>
+                Window view:{" "}
+                <a
+                  href="https://commons.wikimedia.org/wiki/File:Sl%C3%B8verfjorden_towards_northeast,_Austv%C3%A5g%C3%B8ya,_Lofoten,_Norway,_2015_September.jpg"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Simo Räsänen
+                </a>
+                , cropped and recoloured,{" "}
+                <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">
+                  CC BY-SA 3.0
+                </a>
+              </span>
             </div>
           </div>
         </div>

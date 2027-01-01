@@ -1,7 +1,7 @@
 <!doctype html>
-<!-- taste-skill deal: type software, radius round, lit ground sky, buttons pill (the centred hero's
-     own look), motion layer on. Palette green-mat-chocolate, type Host Grotesk + JetBrains Mono. -->
-<html lang="en" data-type="software" data-radius="round" data-ground="sky" data-buttons="pill" data-motion>
+<!-- Look: sage #87A96B, walnut #5A3E2B and amber #D5851F on warm cream (the client's palette); Newsreader
+     for headings, Host Grotesk for text. The tokens are below; src/home/home.css draws the hero. -->
+<html lang="en" data-type="software" data-radius="round" data-ground="sage" data-buttons="pill" data-motion>
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -13,10 +13,10 @@
     />
     <meta name="site-kind" content="software" />
     <meta name="page-type" content="software" />
-    <meta name="theme-color" content="#e5e1d8" />
+    <meta name="theme-color" content="#f6efe2" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/taste/system.css" />
     <link rel="stylesheet" href="/taste/ui/cards.css" />
     <link rel="stylesheet" href="/taste/motion/motion.css" />
@@ -25,16 +25,20 @@
     <link rel="stylesheet" href="/taste/icons/icon.css" />
     <style>
       :root {
-        --p-bg: #e5e1d8; --p-surface: #dad5ca; --p-ink: #2a1d17; --p-muted: #65564c;
-        --p-accent: #456f3a; --p-accent-ink: #ffffff; --p-action: #456f3a; --p-action-ink: #ffffff;
-        --p-inv-bg: #2a1d17; --p-inv-surface: #352822; --p-inv-ink: #e5e1d8; --p-inv-muted: #9e968e;
-        --p-inv-accent: #e5e1d8; --p-inv-accent-ink: #2a1d17; --p-inv-action: #e5e1d8; --p-inv-action-ink: #2a1d17;
-        --font-display: "Host Grotesk", system-ui, sans-serif;
+        --sage: #87a96b; --walnut: #5a3e2b; --amber: #d5851f; --amber-deep: #a9560f;
+        --p-bg: #f6efe2; --p-surface: #ebe0cb; --p-ink: #38261a; --p-muted: #6f5846;
+        --p-accent: #4f6b38; --p-accent-ink: #ffffff; --p-action: #5a3e2b; --p-action-ink: #fbf5e9;
+        --p-inv-bg: #4a3222; --p-inv-surface: #5a3e2b; --p-inv-ink: #f6efe2; --p-inv-muted: #cdbba4;
+        --p-inv-accent: #d5851f; --p-inv-accent-ink: #2a1a0f; --p-inv-action: #d5851f; --p-inv-action-ink: #2a1a0f;
+        --font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
         --font-text: "Host Grotesk", system-ui, sans-serif;
         --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-        --display-weight: 500;
-        --display-tracking: -0.035em;
-        --display-tracking-xl: -0.04em;
+        --display-weight: 400;
+        --display-tracking: -0.022em;
+        --display-tracking-xl: -0.03em;
+      }
+      html[data-ground="sage"] {
+        --ground-bg: #87a96b; --ground-surface: #a9c193; --ground-ink: #26190f; --ground-muted: #38291c; --ground-accent: #5a3e2b;
       }
     </style>
     <link rel="stylesheet" href="/taste/ui/base.css" />

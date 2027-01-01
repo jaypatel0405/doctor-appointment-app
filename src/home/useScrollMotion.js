@@ -71,8 +71,8 @@ export default function useScrollMotion(rootRef, ready) {
     );
     held.forEach((el) => io.observe(el));
 
-    // progress: the hero ground's drift and the closing call settling in
-    const ground = () => root.querySelector(".hero__window > canvas");
+    // progress: the slow drift of the view in the hero window and the closing call settling in
+    const ground = () => root.querySelector(".arch__view");
     const close = root.querySelector("footer.closing .closing__cta");
     let frame = 0;
 
