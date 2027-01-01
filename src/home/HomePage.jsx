@@ -874,20 +874,7 @@ export default function HomePage({
             </div>
             <div className="footer__legal">
               <span>© {new Date().getFullYear()} MediBook+</span>
-              <span>
-                Window view:{" "}
-                <a
-                  href="https://commons.wikimedia.org/wiki/File:Sl%C3%B8verfjorden_towards_northeast,_Austv%C3%A5g%C3%B8ya,_Lofoten,_Norway,_2015_September.jpg"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Simo Räsänen
-                </a>
-                , cropped and recoloured,{" "}
-                <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">
-                  CC BY-SA 3.0
-                </a>
-              </span>
+              <a href="/credits.html">Credits</a>
             </div>
           </div>
         </div>
