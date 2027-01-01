@@ -86,12 +86,12 @@ function HeroArch({ doctors }) {
         <div className="arch__glass">
           <img
             className="arch__view"
-            src="/img/arch-lake-1200.webp"
-            srcSet="/img/arch-lake-700.webp 700w, /img/arch-lake-1200.webp 1200w"
+            src="/img/arch-fjord-1200.webp"
+            srcSet="/img/arch-fjord-700.webp 700w, /img/arch-fjord-1200.webp 1200w"
             sizes="(max-width: 1023px) 90vw, 560px"
             width="1200"
             height="1304"
-            alt="A calm lake between mountains at sunset, with autumn leaves in front"
+            alt="A calm fjord below mountains in golden light, seen from a green valley"
             fetchPriority="high"
           />
         </div>
@@ -874,20 +874,6 @@ export default function HomePage({
             </div>
             <div className="footer__legal">
               <span>© {new Date().getFullYear()} MediBook+</span>
-              <span>
-                Window view:{" "}
-                <a
-                  href="https://commons.wikimedia.org/wiki/File:Sl%C3%B8verfjorden_towards_northeast,_Austv%C3%A5g%C3%B8ya,_Lofoten,_Norway,_2015_September.jpg"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Simo Räsänen
-                </a>
-                , cropped and recoloured,{" "}
-                <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">
-                  CC BY-SA 3.0
-                </a>
-              </span>
             </div>
           </div>
         </div>
